@@ -1,0 +1,9 @@
+feat: para novas funcionalidades (aumenta a versão MINOR).
+
+fix: para correções de bugs (aumenta a versão PATCH).
+
+chore: para tarefas de manutenção e configuração (não gera nova versão).
+
+docs:, style:, refactor:, test: para outras tarefas que não geram nova versão.
+
+Use ! após o tipo (ex: feat!:) ou um rodapé BREAKING CHANGE: para indicar uma mudança que quebra a compatibilidade e aumenta a versão MAJOR.

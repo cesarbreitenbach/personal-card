@@ -1,0 +1,43 @@
+# .github/workflows/release.yml
+
+name: Release e Versionamento Automático do Web Kit
+
+# Gatilho: Roda este workflow sempre que um push for feito na branch 'main'.
+on:
+  push:
+    branches:
+      - main
+
+# Permissões necessárias para o robô interagir com o repositório.
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    name: Criar Release
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Baixa o código do seu repositório.
+      - name: Checkout do código
+        uses: actions/checkout@v3
+
+      # 2. Configura o ambiente Node.js na versão 20 (LTS).
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      # 3. Instala as dependências do projeto.
+      - name: Instalar dependências
+        run: npm ci
+
+      # 4. Executa o semantic-release para criar a versão e a release.
+      - name: Executar Semantic Release
+        run: npx semantic-release
+        env:
+          # Usa o token automático e seguro fornecido pelo GitHub.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
